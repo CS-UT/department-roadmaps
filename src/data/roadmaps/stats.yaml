@@ -1,7 +1,7 @@
 id: stats
 name: آمار
 label: آمار
-pdf: /Statistic-UT-V1.pdf
+pdf: /Statistic-UT-V2.pdf
 
 courses:
   # ─── Base Courses (پایه) ───
@@ -38,7 +38,7 @@ courses:
   - id: st-calc2
     name: ریاضی عمومی ۲
     credits: 4
-    category: elective
+    category: base
     prerequisites: [st-calc1]
 
   - id: st-analysis1
@@ -147,7 +147,7 @@ courses:
     name: آمار ریاضی ۱
     credits: 3
     category: specialized
-    prerequisites: [st-prob1]
+    prerequisites: [st-prob2]
 
   - id: st-math-stat2
     name: آمار ریاضی ۲
@@ -171,7 +171,7 @@ courses:
     name: روش‌های ناپارامتری
     credits: 3
     category: specialized
-    prerequisites: [st-prob1]
+    prerequisites: [st-prob2]
 
   - id: st-sampling1
     name: روش‌های نمونه‌گیری ۱
@@ -189,7 +189,7 @@ courses:
     name: تحلیل چند متغیره آماری
     credits: 3
     category: specialized
-    prerequisites: [st-math-stat1]
+    prerequisites: [st-math-stat2]
 
   - id: st-discrete-data
     name: تحلیل داده‌های گسسته
@@ -214,10 +214,10 @@ courses:
     name: معادلات دیفرانسیل
     credits: 3
     category: elective
-    prerequisites: [st-calc1]
+    prerequisites: [st-calc2]
 
   - id: st-adv-calc
-    name: حساب پیشرفته
+    name: حسابان پیشرفته
     credits: 4
     category: elective
     prerequisites: [st-calc2]
@@ -329,7 +329,7 @@ courses:
     category: elective
 
   - id: st-stochastic-calc
-    name: حساب تصادفی مقدماتی
+    name: حسابان تصادفی مقدماتی
     credits: 3
     category: elective
     prerequisites: [st-analysis1, st-stochastic1]
@@ -348,7 +348,7 @@ courses:
     name: شبیه‌سازی
     credits: 3
     category: elective
-    prerequisites: [st-prob1]
+    prerequisites: [st-prob2]
 
   - id: st-queue-theory
     name: آشنایی با نظریه صف
@@ -360,7 +360,7 @@ courses:
     name: آمار بیزی
     credits: 3
     category: elective
-    prerequisites: [st-math-stat1]
+    prerequisites: [st-math-stat2]
 
   - id: st-regression2
     name: رگرسیون ۲
@@ -375,7 +375,7 @@ courses:
     prerequisites: [st-time-series1]
 
   - id: st-info-theory
-    name: آشنایی با نظریه اطلاعات
+    name: آشنایی با نظریه اطلاع
     credits: 3
     category: elective
     prerequisites: [st-stochastic1]
@@ -384,25 +384,25 @@ courses:
     name: استنباط شواهدی
     credits: 3
     category: elective
-    prerequisites: [st-math-stat1]
+    prerequisites: [st-math-stat2]
 
   - id: st-decision-theory
     name: آشنایی با نظریه تصمیم
     credits: 3
     category: elective
-    prerequisites: [st-math-stat1]
+    prerequisites: [st-math-stat2]
 
   - id: st-reliability
     name: آشنایی با نظریه قابلیت اعتماد
     credits: 3
     category: elective
-    prerequisites: [st-math-stat1]
+    prerequisites: [st-math-stat2]
 
   - id: st-sequential-methods
     name: روش‌های دنباله‌ای
     credits: 3
     category: elective
-    prerequisites: [st-math-stat1]
+    prerequisites: [st-math-stat2]
 
   - id: st-financial-eng
     name: مبانی مهندسی مالی
@@ -429,10 +429,10 @@ courses:
     prerequisites: [st-math-stat1]
 
   - id: st-records
-    name: آشنایی با رکوردها
+    name: آشنایی با رکودها
     credits: 3
     category: elective
-    prerequisites: [st-math-stat1]
+    prerequisites: [st-math-stat2]
 
   - id: st-quality-control
     name: کنترل کیفیت آماری
@@ -462,12 +462,6 @@ courses:
     name: مباحثی در آمار و کاربردها
     credits: 3
     category: special
-
-  - id: st-multivariate-analysis
-    name: تحلیل چند جمعیتی آماری
-    credits: 3
-    category: specialized
-    prerequisites: [st-math-stat2]
 
   # ─── Special Courses (خاص) ───
   - id: st-physics-lab1

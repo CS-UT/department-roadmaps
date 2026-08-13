@@ -68,7 +68,7 @@ courses:
     name: معادلات دیفرانسیل
     credits: 4
     category: specialized
-    prerequisites: [cs-calc1]
+    prerequisites: [cs-calc2]
 
   - id: cs-adv-programming
     name: برنامه‌سازی پیشرفته
@@ -364,15 +364,9 @@ courses:
     category: elective
     prerequisites: [cs-adv-programming]
 
-  - id: cs-adv-info-retrieval
-    name: سیستم‌های بازیابی اطلاعات پیشرفته
-    credits: 3
-    category: elective
-    prerequisites: [cs-data-structures]
-
   # ─── Math/Stats shared electives ───
   - id: cs-adv-calc
-    name: حساب پیشرفته
+    name: حسابان پیشرفته
     credits: 4
     category: elective
     prerequisites: [cs-calc2]
@@ -417,7 +411,7 @@ courses:
     name: آمار ریاضی ۱
     credits: 3
     category: elective
-    prerequisites: [cs-prob1]
+    prerequisites: [cs-prob2]
 
   - id: cs-math-stat2
     name: آمار ریاضی ۲
@@ -453,7 +447,7 @@ courses:
     name: روش‌های ناپارامتری
     credits: 3
     category: elective
-    prerequisites: [cs-prob1]
+    prerequisites: [cs-prob2]
 
   - id: cs-time-series1
     name: سری‌های زمانی ۱
@@ -477,7 +471,7 @@ courses:
     name: تحلیل چند متغیره آماری
     credits: 3
     category: elective
-    prerequisites: [cs-math-stat1]
+    prerequisites: [cs-math-stat2]
 
   - id: cs-discrete-data
     name: تحلیل داده‌های گسسته

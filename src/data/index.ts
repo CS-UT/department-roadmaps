@@ -14,6 +14,7 @@ interface RawRoadmap {
     credits: number;
     category: CourseCategory;
     prerequisites?: string[];
+    prerequisiteOptions?: string[][];
     corequisites?: string[];
   }>;
 }
@@ -31,6 +32,7 @@ for (const dept of parsed) {
   departments[dept.id] = {
     id: dept.id,
     name: dept.name,
+    pdf: dept.pdf,
     courses: dept.courses,
   };
   departmentList.push({

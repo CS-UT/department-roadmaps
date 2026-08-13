@@ -1,7 +1,7 @@
 id: math
 name: ریاضیات و کاربردها
 label: ریاضیات و کاربردها
-pdf: /Math-UT-V4.pdf
+pdf: /Math-UT-V5.pdf
 
 courses:
   # ─── Base Courses (پایه) ───
@@ -63,7 +63,7 @@ courses:
     name: معادلات دیفرانسیل
     credits: 3
     category: specialized
-    prerequisites: [ma-calc1]
+    prerequisites: [ma-calc2]
 
   - id: ma-adv-programming
     name: برنامه‌سازی پیشرفته
@@ -145,7 +145,7 @@ courses:
 
   # ─── Specialized Courses (تخصصی) — Math track ───
   - id: ma-adv-calc
-    name: حساب پیشرفته
+    name: حسابان پیشرفته
     credits: 4
     category: specialized
     prerequisites: [ma-calc2]
@@ -209,7 +209,7 @@ courses:
     name: آمار ریاضی ۱
     credits: 3
     category: elective
-    prerequisites: [ma-prob1]
+    prerequisites: [ma-prob2]
 
   - id: ma-math-stat2
     name: آمار ریاضی ۲
@@ -233,7 +233,7 @@ courses:
     name: روش‌های ناپارامتری
     credits: 3
     category: elective
-    prerequisites: [ma-prob1]
+    prerequisites: [ma-prob2]
 
   - id: ma-sampling1
     name: روش‌های نمونه‌گیری ۱
@@ -251,7 +251,7 @@ courses:
     name: تحلیل چند متغیره آماری
     credits: 3
     category: elective
-    prerequisites: [ma-math-stat1]
+    prerequisites: [ma-math-stat2]
 
   - id: ma-discrete-data
     name: تحلیل داده‌های گسسته
@@ -336,7 +336,7 @@ courses:
     name: آنالیز هارمونیک مقدماتی
     credits: 4
     category: elective
-    prerequisites: [ma-analysis3]
+    prerequisiteOptions: [[ma-analysis3, ma-functional-analysis]]
 
   - id: ma-nonlinear-opt
     name: بهینه‌سازی غیرخطی
@@ -390,7 +390,7 @@ courses:
     name: ایده‌آل‌های تک‌جمله‌ای
     credits: 4
     category: elective
-    prerequisites: [ma-algebra2]
+    prerequisites: [ma-algebra1]
 
   - id: ma-adv-linear-algebra
     name: جبرخطی پیشرفته
@@ -399,7 +399,7 @@ courses:
     prerequisites: [ma-linear-algebra]
 
   - id: ma-algebraic-number-theory
-    name: نظریه جبری مقدماتی اعداد
+    name: نظریه جبری اعداد مقدماتی
     credits: 4
     category: elective
     prerequisites: [ma-algebra1, ma-number-theory]
@@ -431,7 +431,7 @@ courses:
     name: نظریه اندازه و کاربردها
     credits: 4
     category: elective
-    prerequisites: [ma-analysis1]
+    prerequisites: [ma-analysis2]
 
   - id: ma-image-analysis
     name: آنالیز تصویر
@@ -461,7 +461,7 @@ courses:
     name: نظریه گروه‌ها
     credits: 4
     category: elective
-    prerequisites: [ma-algebra2]
+    prerequisites: [ma-algebra1]
 
   - id: ma-elliptic-curves
     name: خم‌های بیضوی مقدماتی
@@ -476,7 +476,7 @@ courses:
     prerequisites: [ma-linear-algebra]
 
   - id: ma-variational-calc
-    name: حساب وردشی
+    name: حسابان وردشی
     credits: 4
     category: elective
     prerequisites: [ma-diff-eq, ma-linear-algebra]

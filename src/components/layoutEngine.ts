@@ -1,5 +1,6 @@
 import type { Node, Edge } from '@xyflow/react';
 import type { DepartmentData, CourseData } from '../data/types';
+import { allPrerequisiteIds } from '../data/prerequisites';
 import type { CourseNodeData } from './CourseNode';
 
 const NODE_W = 152;
@@ -30,7 +31,7 @@ function computeDepths(courses: CourseData[]): Map<string, number> {
     const course = courseMap.get(id);
     if (!course) return 0;
 
-    const prereqs = (course.prerequisites ?? []).filter((pid) => courseIds.has(pid));
+    const prereqs = allPrerequisiteIds(course).filter((pid) => courseIds.has(pid));
     if (prereqs.length === 0) {
       depths.set(id, 0);
       return 0;
@@ -63,7 +64,7 @@ function computeDepths(courses: CourseData[]): Map<string, number> {
 
 function hasDependents(courseId: string, courses: CourseData[]): boolean {
   return courses.some(
-    (c) => c.prerequisites?.includes(courseId) || c.corequisites?.includes(courseId),
+    (c) => allPrerequisiteIds(c).includes(courseId) || c.corequisites?.includes(courseId),
   );
 }
 
@@ -79,10 +80,11 @@ export function buildGraph(dept: DepartmentData): { nodes: Node[]; edges: Edge[]
 
   for (const course of dept.courses) {
     const hasPrereqs = course.prerequisites && course.prerequisites.length > 0;
+    const hasPrerequisiteOptions = course.prerequisiteOptions && course.prerequisiteOptions.length > 0;
     const hasCoreqs = course.corequisites && course.corequisites.length > 0;
     const hasDeps = hasDependents(course.id, dept.courses);
 
-    if (!hasPrereqs && !hasCoreqs && !hasDeps) {
+    if (!hasPrereqs && !hasPrerequisiteOptions && !hasCoreqs && !hasDeps) {
       isolated.push(course);
     } else {
       connected.push(course);
@@ -184,6 +186,28 @@ export function buildGraph(dept: DepartmentData): { nodes: Node[]; edges: Edge[]
               pointerEvents: 'none' as const,
             },
           });
+        }
+      }
+    }
+    if (course.prerequisiteOptions) {
+      for (const optionGroup of course.prerequisiteOptions) {
+        for (const optionId of optionGroup) {
+          if (courseMap.has(optionId)) {
+            edges.push({
+              id: `e-option-${optionId}-${course.id}`,
+              source: optionId,
+              target: course.id,
+              type: 'default',
+              animated: false,
+              style: {
+                stroke: '#3b82f6',
+                strokeWidth: 1,
+                strokeDasharray: '5 5',
+                opacity: 0.28,
+                pointerEvents: 'none' as const,
+              },
+            });
+          }
         }
       }
     }

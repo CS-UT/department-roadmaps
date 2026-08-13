@@ -6,11 +6,13 @@ export interface CourseData {
   credits: number;
   category: CourseCategory;
   prerequisites?: string[];
+  prerequisiteOptions?: string[][];
   corequisites?: string[];
 }
 
 export interface DepartmentData {
   id: string;
   name: string;
+  pdf?: string;
   courses: CourseData[];
 }

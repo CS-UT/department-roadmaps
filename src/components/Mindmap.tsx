@@ -14,6 +14,11 @@ import Legend from './Legend';
 import MapControls from './MapControls';
 import { buildGraph } from './layoutEngine';
 import type { DepartmentData, CourseCategory } from '../data/types';
+import {
+  allPrerequisiteIds,
+  getUnsatisfiedPrerequisites,
+  hasSatisfiedPrerequisites,
+} from '../data/prerequisites';
 
 const ALL_CATEGORIES: CourseCategory[] = ['base', 'specialized', 'elective', 'special'];
 
@@ -36,9 +41,10 @@ export default function Mindmap({ department, completedIds, toggleCompleted }: M
     const dependents = new Map<string, Set<string>>();
 
     for (const course of department.courses) {
-      prereqs.set(course.id, new Set(course.prerequisites ?? []));
+      const prerequisiteIds = allPrerequisiteIds(course);
+      prereqs.set(course.id, new Set(prerequisiteIds));
       if (!dependents.has(course.id)) dependents.set(course.id, new Set());
-      for (const preId of course.prerequisites ?? []) {
+      for (const preId of prerequisiteIds) {
         if (!dependents.has(preId)) dependents.set(preId, new Set());
         dependents.get(preId)!.add(course.id);
       }
@@ -76,8 +82,7 @@ export default function Mindmap({ department, completedIds, toggleCompleted }: M
     const available = new Set<string>();
     for (const course of department.courses) {
       if (completedIds.has(course.id)) continue;
-      const prereqs = course.prerequisites ?? [];
-      if (prereqs.every((pid) => completedIds.has(pid))) {
+      if (hasSatisfiedPrerequisites(course, completedIds)) {
         available.add(course.id);
       }
     }
@@ -366,6 +371,12 @@ export default function Mindmap({ department, completedIds, toggleCompleted }: M
     ?.map((pid) => department.courses.find((c) => c.id === pid)?.name)
     .filter(Boolean) as string[] | undefined;
 
+  const selectedPrerequisiteOptions = (selectedCourse?.prerequisiteOptions ?? []).map((group) =>
+    group
+      .map((pid) => department.courses.find((c) => c.id === pid)?.name)
+      .filter(Boolean) as string[],
+  );
+
   const selectedDependentNames = selectedId
     ? [...(courseDependents.get(selectedId) ?? [])]
         .map((did) => department.courses.find((c) => c.id === did)?.name)
@@ -375,12 +386,18 @@ export default function Mindmap({ department, completedIds, toggleCompleted }: M
   // Compute missing prereqs for the selected course (for available view)
   const missingPrereqs = useMemo(() => {
     if (!showAvailable || !selectedCourse || completedIds.has(selectedCourse.id)) return null;
-    const prereqs = selectedCourse.prerequisites ?? [];
-    const missing = prereqs.filter((pid) => !completedIds.has(pid));
-    if (missing.length === 0) return null;
-    return missing
-      .map((pid) => department.courses.find((c) => c.id === pid)?.name)
-      .filter(Boolean) as string[];
+    const missing = getUnsatisfiedPrerequisites(selectedCourse, completedIds);
+    if (missing.mandatory.length === 0 && missing.options.length === 0) return null;
+    return {
+      mandatory: missing.mandatory
+        .map((pid) => department.courses.find((c) => c.id === pid)?.name)
+        .filter(Boolean) as string[],
+      options: missing.options.map((group) =>
+        group
+          .map((pid) => department.courses.find((c) => c.id === pid)?.name)
+          .filter(Boolean) as string[],
+      ),
+    };
   }, [showAvailable, selectedCourse, completedIds, department.courses]);
 
   return (
@@ -490,7 +507,7 @@ export default function Mindmap({ department, completedIds, toggleCompleted }: M
                     {selectedCourse.prerequisites!.map((pid) => {
                       const name = department.courses.find((c) => c.id === pid)?.name;
                       if (!name) return null;
-                      const isMissing = missingPrereqs?.includes(name);
+                      const isMissing = missingPrereqs?.mandatory.includes(name);
                       return (
                         <li key={pid} className={`flex items-center gap-2 text-[13px] ${isMissing ? 'text-red-500 dark:text-red-400 font-semibold' : ''}`}>
                           <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isMissing ? 'bg-red-400' : 'bg-gray-300 dark:bg-gray-600'}`} />
@@ -501,7 +518,32 @@ export default function Mindmap({ department, completedIds, toggleCompleted }: M
                   </ul>
                 </div>
               )}
-              {missingPrereqs && missingPrereqs.length > 0 && (
+              {selectedPrerequisiteOptions.length > 0 && (
+                <div>
+                  <div className="font-semibold text-gray-800 dark:text-gray-200 text-xs mb-1.5 uppercase tracking-wide">پیشنیاز انتخابی</div>
+                  <div className="space-y-2">
+                    {selectedPrerequisiteOptions.map((group, groupIndex) => {
+                      const isMissing = missingPrereqs?.options.some(
+                        (missingGroup) => missingGroup.every((name) => group.includes(name)),
+                      );
+                      return (
+                        <div
+                          key={groupIndex}
+                          className={`rounded-lg border px-3 py-2 text-[13px] ${
+                            isMissing
+                              ? 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-300'
+                              : 'border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300'
+                          }`}
+                        >
+                          <span className="font-semibold">یکی از این دروس: </span>
+                          {group.join(' یا ')}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+              {missingPrereqs && (
                 <div className="px-3 py-2 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs">
                   <span className="font-bold">پیشنیازهای ناقص</span>
                 </div>

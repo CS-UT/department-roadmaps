@@ -9,6 +9,7 @@ const items: { label: string; color: string; activeColor: string; category: Cour
 
 const edgeItems = [
   { label: 'پیشنیاز', style: 'border-gray-500 border-t-2 w-6' },
+  { label: 'یکی از', style: 'border-blue-500 border-t-2 border-dashed w-6' },
   { label: 'همنیاز', style: 'border-emerald-500 border-t-2 border-dashed w-6' },
 ];
 
