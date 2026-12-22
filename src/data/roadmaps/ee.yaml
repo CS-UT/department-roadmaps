@@ -1,0 +1,249 @@
+
+id: ee
+name: مهندسی برق
+label: مهندسی برق
+
+courses:
+  # نیمسال اول
+  - id: ee-math1
+    name: ریاضی عمومی ۱
+    credits: 3
+    category: base
+
+  - id: ee-physics1
+    name: فیزیک ۱ (حرارت و مکانیک)
+    credits: 3
+    category: base
+
+  - id: ee-programming
+    name: برنامه‌سازی کامپیوتر
+    credits: 3
+    category: base
+
+  - id: ee-general-workshop
+    name: کارگاه عمومی
+    credits: 1
+    category: base
+
+  - id: ee-internship-intro
+    name: کارآموزی (آشنایی با مهندسی برق)
+    credits: 1
+    category: special
+
+  - id: ee-persian
+    name: زبان فارسی
+    credits: 3
+    category: special
+
+  - id: ee-english
+    name: زبان انگلیسی
+    credits: 3
+    category: special
+
+  - id: ee-physical-education
+    name: تربیت بدنی
+    credits: 1
+    category: special
+
+  # نیمسال دوم
+  - id: ee-math2
+    name: ریاضی عمومی ۲
+    credits: 3
+    category: base
+    prerequisites: [ee-math1]
+
+  - id: ee-differential-equations
+    name: معادلات دیفرانسیل
+    credits: 3
+    category: base
+    prerequisites: [ee-math2]
+
+  - id: ee-physics-lab
+    name: آزمایشگاه فیزیک
+    credits: 1
+    category: base
+    prerequisites: [ee-physics2]
+
+  - id: ee-physics2
+    name: فیزیک ۲ (الکتریسیته و مغناطیس)
+    credits: 3
+    category: base
+    prerequisites: [ee-physics1]
+
+  - id: ee-engineering-probability
+    name: آمار و احتمال مهندسی
+    credits: 3
+    category: specialized
+    prerequisites: [ee-math2]
+
+  - id: ee-circuits1
+    name: مدارهای الکتریکی ۱
+    credits: 3
+    category: specialized
+    prerequisites: [ee-physics2, ee-differential-equations]
+
+  - id: ee-islamic-thought1
+    name: اندیشه اسلامی ۱
+    credits: 2
+    category: special
+
+  - id: ee-sport1
+    name: ورزش ۱
+    credits: 1
+    category: special
+    prerequisites: [ee-physical-education]
+
+  # نیمسال سوم
+  - id: ee-electromagnetics
+    name: الکترومغناطیس
+    credits: 3
+    category: specialized
+    prerequisites: [ee-math2, ee-physics2]
+
+  - id: ee-engineering-math
+    name: ریاضی مهندسی
+    credits: 3
+    category: specialized
+    prerequisites: [ee-math2, ee-differential-equations]
+
+  - id: ee-logic-circuits
+    name: مدارهای منطقی
+    credits: 3
+    category: specialized
+    prerequisites: [ee-circuits1]
+
+  - id: ee-electronics1
+    name: الکترونیک ۱
+    credits: 3
+    category: specialized
+    prerequisites: [ee-circuits1]
+
+  - id: ee-circuit-measurement-lab
+    name: آزمایشگاه مدار و اندازه‌گیری
+    credits: 1
+    category: specialized
+    prerequisites: [ee-circuits1]
+
+  - id: ee-electrical-workshop
+    name: کارگاه برق
+    credits: 1
+    category: specialized
+
+  - id: ee-research-methods
+    name: روش پژوهش و ارائه
+    credits: 2
+    category: elective
+
+  - id: ee-islamic-thought2
+    name: اندیشه اسلامی ۲
+    credits: 2
+    category: special
+    prerequisites: [ee-islamic-thought1]
+
+  # نیمسال چهارم
+  - id: ee-computational-methods
+    name: روش‌های محاسباتی در مهندسی برق
+    credits: 2
+    category: specialized
+    prerequisites: [ee-math1, ee-programming]
+
+  - id: ee-circuits2
+    name: مدارهای الکتریکی ۲
+    credits: 3
+    category: specialized
+    prerequisites: [ee-circuits1]
+
+  - id: ee-machines1
+    name: ماشین‌های الکتریکی ۱
+    credits: 2
+    category: specialized
+    prerequisites: [ee-circuits1, ee-electromagnetics]
+
+  - id: ee-signals-systems
+    name: سیگنال‌ها و سیستم‌ها
+    credits: 3
+    category: specialized
+    prerequisites: [ee-engineering-math]
+
+  - id: ee-computer-architecture
+    name: معماری کامپیوتر
+    credits: 3
+    category: specialized
+    prerequisites: [ee-logic-circuits]
+
+  - id: ee-electronics2
+    name: الکترونیک ۲
+    credits: 3
+    category: specialized
+    prerequisites: [ee-electronics1]
+
+  - id: ee-electronics-lab1
+    name: آزمایشگاه الکترونیک ۱
+    credits: 1
+    category: specialized
+    prerequisites: [ee-electronics1]
+
+  - id: ee-logic-lab
+    name: آزمایشگاه مدارهای منطقی
+    credits: 1
+    category: specialized
+    prerequisites: [ee-logic-circuits]
+
+  - id: ee-quran
+    name: تفسیر موضوعی قرآن
+    credits: 2
+    category: special
+
+  # نیمسال پنجم
+  - id: ee-ai-digital
+    name: هوش مصنوعی و تحول دیجیتال
+    credits: 3
+    category: specialized
+    prerequisites: [ee-programming, ee-engineering-probability]
+
+  - id: ee-technical-english
+    name: زبان تخصصی
+    credits: 2
+    category: specialized
+    prerequisites: [ee-english]
+
+  - id: ee-machines2
+    name: ماشین‌های الکتریکی ۲
+    credits: 2
+    category: specialized
+    prerequisites: [ee-machines1]
+
+  - id: ee-linear-control
+    name: سیستم‌های کنترل خطی
+    credits: 3
+    category: specialized
+    prerequisites: [ee-signals-systems, ee-circuits2]
+
+  - id: ee-communication-systems
+    name: اصول سیستم‌های مخابراتی
+    credits: 3
+    category: specialized
+    prerequisites: [ee-signals-systems, ee-engineering-probability]
+
+  - id: ee-power-systems
+    name: سیستم‌های انرژی الکتریکی
+    credits: 3
+    category: specialized
+    prerequisites: [ee-machines2]
+
+  - id: ee-computer-lab
+    name: آزمایشگاه کامپیوتر
+    credits: 1
+    category: specialized
+    prerequisites: [ee-computer-architecture, ee-logic-lab]
+
+  - id: ee-machines-lab1
+    name: آزمایشگاه ماشین ۱
+    credits: 1
+    category: specialized
+    prerequisites: [ee-machines1]
+
+  - id: ee-islamic-ethics
+    name: اخلاق اسلامی
+    credits: 2
+    category: special
